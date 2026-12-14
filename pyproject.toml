@@ -1,0 +1,47 @@
+[project]
+name = 'models'
+version = '0.1.0'
+description = 'Пакет моделей всех микросервисов проекта BasketGame.'
+readme = "README.md"
+requires-python = '>=3.12'
+
+dependencies = [
+    'sqlalchemy>=2.0.54',
+]
+
+[dependency-groups]
+dev = [
+    'ruff>=0.3.0',
+]
+
+# Конфигурация Ruff (Линтер + Сортировщик импортов)
+[tool.ruff]
+line-length = 79
+target-version = 'py314'
+src = ['src']
+extend-exclude = [
+    'alembic/*',
+    'src/protos/*_pb2.py',
+    'src/protos/*_pb2_grpc.py',
+    'src/protos/*_pb2.pyi'
+]
+
+[tool.ruff.lint]
+select = [
+    'E',  # Ошибки стиля кода (pycodestyle)
+    'W',  # Предупреждения стиля кода (pycodestyle)
+    'F',  # Ошибки логики (pyflakes)
+    'I',  # Автоматическая сортировка импортов (isort)
+    'B',  # Потенциальные баги (flake8-bugbear)
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = 'single'
+
+[tool.ruff.lint.isort]
+known-first-party = ['src']
+
+[build-system]
+requires = ['hatchling']
+build-backend = 'hatchling.build'
